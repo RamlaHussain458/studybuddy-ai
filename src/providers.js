@@ -1,11 +1,3 @@
-// Provider layer: every AI backend exposes the same method, complete().
-// The rest of the app never needs to know which one it is talking to.
-//
-//   complete({ system, messages, maxTokens, json }) -> Promise<string>
-//
-// To add another provider (OpenAI, Gemini...), write one more function
-// that returns an object with a name, a model and a complete() method.
-
 import Anthropic from "@anthropic-ai/sdk";
 import { Ollama } from "ollama";
 
