@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyBuddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>StudyBuddy</h1>
+    <p id="engine" class="engine">Connecting to the server...</p>
+  </header>
+
+  <main class="layout">
+    <section class="page">
+      <label id="notes-label" for="notes">Your notes</label>
+      <textarea id="notes" placeholder="Paste your lecture notes here. Use at least 50 characters, up to 12,000."></textarea>
+      <p class="count"><span id="count">0</span> of 12,000 characters</p>
+    </section>
+
+    <section class="work">
+      <div class="tabs" role="tablist" aria-label="What should StudyBuddy do?">
+        <button role="tab" id="tab-summary" class="tab" aria-selected="true" aria-controls="panel-summary">Summary</button>
+        <button role="tab" id="tab-quiz" class="tab" aria-selected="false" aria-controls="panel-quiz" tabindex="-1">Quiz</button>
+        <button role="tab" id="tab-ask" class="tab" aria-selected="false" aria-controls="panel-ask" tabindex="-1">Ask</button>
+      </div>
+
+      <div id="panel-summary" role="tabpanel" aria-labelledby="tab-summary">
+        <button id="summarize-btn" class="primary" type="button">Summarize notes</button>
+        <p class="status" id="summary-status" role="status"></p>
+        <div id="summary-out" class="output"></div>
+      </div>
+
+      <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+        <div class="row">
+          <button id="quiz-btn" class="primary" type="button">Make quiz</button>
+          <label class="inline" for="quiz-count">Questions
+            <select id="quiz-count">
+              <option>3</option>
+              <option selected>5</option>
+              <option>8</option>
+            </select>
+          </label>
+        </div>
+        <p class="status" id="quiz-status" role="status"></p>
+        <p id="quiz-score" class="score" aria-live="polite"></p>
+        <div id="quiz-out"></div>
+      </div>
+
+      <div id="panel-ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <p class="status" id="chat-status" role="status"></p>
+        <form id="chat-form" class="row">
+          <input id="chat-input" type="text" autocomplete="off" maxlength="2000" aria-label="Your question" placeholder="Ask a question about your notes">
+          <button class="primary" type="submit">Send</button>
+          <button id="chat-clear" type="button">Clear chat</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
